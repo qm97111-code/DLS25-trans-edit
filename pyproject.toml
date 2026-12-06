@@ -1,0 +1,16 @@
+[project]
+name = "dls25-editor"
+version = "0.1.0"
+description = "Chỉnh sửa dữ liệu DLS 25 cục bộ trên Android"
+requires-python = ">=3.10"
+dependencies = ["flet==0.28.3", "Pillow"]
+
+[tool.flet]
+org = "com.dls25"
+product = "DLS25 Editor"
+company = "DLS25 Editor"
+
+[tool.flet.android.permission]
+"android.permission.READ_EXTERNAL_STORAGE" = true
+"android.permission.WRITE_EXTERNAL_STORAGE" = true
+"android.permission.MANAGE_EXTERNAL_STORAGE" = true
