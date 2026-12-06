@@ -39,7 +39,7 @@ jobs:
       - name: Cài Flet
         run: pip install "flet==0.28.3"
       - name: Build APK
-        run: flet build apk --yes --verbose
+        run: flet build apk --verbose
       - uses: actions/upload-artifact@v4
         with:
           name: DLS25-Editor-apk
