@@ -1,0 +1,47 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Kiểm tra tài nguyên tĩnh
+        run: test -f assets/signing/debug.keystore && test -f assets/patches/classes5.dex
+      - run: pip install Pillow cryptography
+      - run: python -m unittest discover -s tests -p "test_*.py"
+
+  build-apk:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.29.2"
+          channel: stable
+      - name: Kiểm tra tài nguyên tĩnh
+        run: test -f assets/signing/debug.keystore && test -f assets/patches/classes5.dex
+      - name: Cài Flet
+        run: pip install "flet==0.28.3"
+      - name: Build APK
+        run: flet build apk --yes --verbose
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DLS25-Editor-apk
+          path: build/apk/*.apk
+          if-no-files-found: error
